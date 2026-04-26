@@ -152,6 +152,20 @@ services:
       - minio
     networks:
       - video-platform-network
+  
+  # UI management tool for milvus
+  attu:
+    image: zilliz/attu:v3.0.0-beta.1
+    ports:
+      - "9005:3000"
+    environment:
+      - MILVUS_ADDRESS=vector-database:19530
+    volumes:
+      - attu_data:/data
+    depends_on:
+      - vector-database
+    networks:
+      - video-platform-network
 
 networks:
   video-platform-network:
@@ -164,3 +178,4 @@ volumes:
   milvus_data:
   etcd_volume:
   minio_data:
+  attu_data:
